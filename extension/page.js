@@ -63,17 +63,53 @@ const ZetaPage = (() => {
     write(b,desc)
     return '제타에서 이름과 설명을 확인하고 직접 저장해 주세요.'
   }
-  function insert(line) {
+  function composer() {
     const targets = fields().filter(f => chat.test(f.label))
-    if(targets.length!==1) return false
-    const el = targets[0].el
+    return targets.length===1 ? targets[0].el : null
+  }
+  function insert(line) {
+    const el = composer()
+    if(!el) return false
     if(occupied(el)||tooLong(el,line)) return false
     write(el,line)
     return true
   }
+  function history() {
+    const bubbles = '[data-message-id],[data-message-author-role],[data-testid="message"],[data-sender],[data-sender-type],[data-is-mine],[data-message-role],.message-bubble,.message-incoming,.message-outgoing'
+    let nodes = all(bubbles).filter(el=>!el.parentElement.closest(bubbles))
+    if(!nodes.length) nodes=all('[role=log] p,[data-testid*=message] p, [class*="chat-message"] p, [class*="ChatMessage"] p, [data-item-index] p, [data-index] p')
+    if(!nodes.length) nodes=all('[data-testid=virtuoso-item-list] > [data-item-index], [role=log] > [role=listitem]')
+    // Virtualized chat lists may store the newest row first.
+    nodes.sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top)
+    const turns=[]
+    for(const node of nodes.slice(-12)) {
+      if(node.closest('button,nav,dialog,[role=dialog],form,[contenteditable=true]')) continue
+      const text=(node.querySelector('[data-message-content]')||node).innerText.trim().slice(-600)
+      if(!text) continue
+      let role='',alignment=''
+      const author=node.querySelector('[data-message-author-role],[data-message-role],[data-sender-type],[data-sender],[data-is-mine]')
+      for(let el=author||node;el && el!==document.body && el.getAttribute('role')!=='log';el=el.parentElement) {
+        const d=el.dataset
+        const tag=(d.messageAuthorRole||d.messageRole||d.senderType||d.sender||d.role||'').toLowerCase()
+        if(/^(user|human|me|self|mine|player)$/.test(tag)||d.isMine==='true') role='me'
+        else if(/^(assistant|character|bot|ai|other|partner)$/.test(tag)||d.isMine==='false') role='partner'
+        else if(tag==='system') role='skip'
+        else if(el.matches('.message-outgoing')) role='me'
+        else if(el.matches('.message-incoming')) role='partner'
+        if(role || el.matches('[data-item-index],[data-index]')) break
+        if(!alignment && el.matches('.justify-end,.items-end,.self-end,.ml-auto')) alignment='me'
+        if(!alignment && el.matches('.justify-start,.items-start,.self-start,.mr-auto')) alignment='partner'
+      }
+      role=role||alignment
+      if(role!=='skip') turns.push({role:role||'unknown',text,id:node.dataset.messageId||'',busy:!!node.closest('[aria-busy=true],[data-streaming=true]')})
+    }
+    return turns.slice(-8)
+  }
   function recent() {
+    const last=history().at(-1)
+    if(last) return last.role==='me'?'':last.text.slice(-250)
     const messages = all('[data-message-id], [role=log] p, [data-testid*=message] p')
     return messages.at(-1)?.innerText.trim().slice(-250) || ''
   }
-  return {cast,fill,insert,recent,openForm,dialog}
+  return {cast,fill,insert,recent,openForm,dialog,composer,history}
 })()

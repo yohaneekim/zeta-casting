@@ -1,10 +1,12 @@
-if (window !== top && location.ancestorOrigins[0] === 'https://zeta-ai.io') {
+if (window !== top && /^https:\/\/(www\.)?zeta-ai\.io$/.test(location.ancestorOrigins[0])) {
   let selected = ''
   document.addEventListener('selectionchange', () => {
     const text = getSelection().toString().trim()
     if(text) selected = text.slice(-250)
   })
   chrome.runtime.onMessage.addListener((request, sender, reply) => {
+    if(request.action==='startAuto') reply(AutoReplies.start(request))
+    if(request.action==='stopAuto') {AutoReplies.stop();reply(true)}
     if(request.action==='choices') {
       const buttons=Array.from(document.querySelectorAll('button')).filter(b=>b.getClientRects().length)
       const send=buttons.findIndex(b=>b.ariaLabel==='Send')

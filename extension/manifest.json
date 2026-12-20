@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "캐스팅 • 제타에서 역할 바꾸기",
   "description": "좋아하는 등장인물을 내 대화 프로필로 옮기고 다음 대사를 골라보세요.",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "permissions": ["storage"],
   "background": {"service_worker":"relay.js"},
   "content_scripts": [{
@@ -11,6 +11,6 @@
   }, {
     "matches": ["https://frame.pingpong.ai/v2/*"],
     "all_frames": true,
-    "js": ["page.js","scene.js"]
+    "js": ["page.js","auto.js","scene.js"]
   }]
 }

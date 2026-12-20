@@ -1,0 +1,13 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>캐스팅 · 자동 대사 추천</title>
+<style>
+body{margin:24px;background:#191923;color:#eee;font:15px/1.65 system-ui}
+input,button{font:inherit;padding:12px;border-radius:12px;border:1px solid #555;background:#292935;color:inherit;width:100%;box-sizing:border-box;margin:8px 0}
+button{background:#c1b1ff;color:#201835;font-weight:bold;cursor:pointer}output{color:#a7ecd4}a{color:#c1b1ff}
+</style>
+<h2>✦ 이 방에서 자동 추천</h2>
+<strong></strong>
+<p>켜면 현재 상대 대사부터 새 답장이 올 때마다 배역 설정과 최근 대화 최대 8개를 Google Gemini에 보냅니다. 개인정보가 포함될 수 있고 API 요금이 발생할 수 있어요. 대사는 직접 골라 전송합니다.</p>
+<p>키는 이 브라우저 세션의 확장 메모리에만 보관합니다. 끄거나 방을 이동하거나 새로고침하면 추천을 종료합니다.</p>
+<form><label>본인의 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">Gemini API 키</a><input type="password" autocomplete="off" required></label>
+<button disabled>동의하고 자동 추천 켜기</button></form>
+<output role="status"></output><script src="setup.js"></script></html>

@@ -42,6 +42,14 @@
     catch {return null}
   }
   let selected = '', current, profiles = [], page = location.href
+  const stopAuto=()=>chrome.runtime.sendMessage({target:'stopAuto'}).catch(()=>false)
+  if(!demo) chrome.runtime.onMessage.addListener((msg,sender,reply)=>{
+    if(msg.checkAuto) {
+      const ok=room() && msg.checkAuto===location.href && profiles.some(p=>JSON.stringify(p)===JSON.stringify(msg.profile))
+      if(ok && msg.opening) close()
+      reply(ok)
+    }
+  })
   function show(html) {
     main.innerHTML = html // static templates only
     notify('')
@@ -58,6 +66,7 @@
   async function save(next) {
     try {
       await storage.set({profiles:next})
+      if(!demo && room()) await stopAuto()
       profiles = next
       return true
     } catch {notify('저장하지 못했어요. 페이지를 새로고침해 주세요.');return false}
@@ -194,6 +203,7 @@
   function detail(p) {
     current = p.id
     show(`<h2></h2><small></small>
+      <nav id="auto"><button id="enable">자동 추천 켜기</button><button id="disable">끄기</button></nav>
       <details open><summary>제타 프로필로 옮기기</summary>
       <p>제타에서 새 대화 프로필을 열고 빈칸을 채운 뒤, 저장하고 해당 배역을 선택하세요.</p>
       <nav><button id="fill" class="primary">이름과 설명 채우기</button></nav>
@@ -208,6 +218,12 @@
       <nav><button id="edit">편집</button><button id="delete">삭제</button></nav>`)
     $('h2').textContent=p.name
     $('small').textContent=p.style+' '+p.tone
+    $('#auto').hidden=demo||!room()
+    $('#enable').onclick=async()=>{
+      const ok=await chrome.runtime.sendMessage({target:'setupAuto',profile:p}).catch(()=>false)
+      notify(ok?'전용 창에서 Gemini 키를 입력하세요.':'설정 창을 열지 못했어요.')
+    }
+    $('#disable').onclick=async()=>notify(await stopAuto()?'자동 추천을 껐어요.':'새로고침해 주세요.')
     $('#native').hidden=$('#hint').hidden=!room()
     $('#import').hidden=!room()
     $('#choices').onclick=async()=>{
@@ -297,7 +313,7 @@
     else create()
   }
   setInterval(()=>{
-    if(page!==location.href){page=location.href;current=null;close();show('')}
+    if(page!==location.href){if(!demo) stopAuto();page=location.href;current=null;close();show('')}
     const parent=demo ? document.body : ZetaPage.dialog() || document.body
     if(host.parentNode!==parent) parent.append(host)
   },400)
