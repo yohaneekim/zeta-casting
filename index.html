@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>캐스팅 · 역할 바꾸기 체험</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101017;color:#efeff9;font:15px/1.6 system-ui,sans-serif}
+main{max-width:800px;margin:5vh auto;padding:0 30px}body{padding-right:370px}
+h1{font-size:clamp(27px,4vw,48px);line-height:1.25;letter-spacing:-.05em;margin:15px 0}
+small{color:#bdaaff;letter-spacing:2px;font-weight:bold}p{color:#bdbdca}
+article{padding:22px;background:#1d1d28;border-radius:20px;margin:16px 0}
+.heading2{color:#b6efda;font-weight:bold}input,textarea{display:block;width:100%;border:1px solid #49475b;padding:12px;background:#13131b;color:white;font:inherit;border-radius:12px;margin:10px 0}
+@media(max-width:760px){body{padding:0}}
+</style>
+<main>
+<small>✦ CASTING　/　LOCAL DEMO</small>
+<h1>어제 만난 탐정으로<br>오늘은 우주에 간다면?</h1>
+<p>오른쪽 패널에서 윤슬을 선택하고 ‘특유의 행동’에 ‘손목시계를 흘깃 보며’를 적어 저장하세요. ‘새 프로필 열고 채우기’로 설정을 옮긴 뒤 ‘로컬 대사 추천’에서 한 줄을 고르면 아래 입력창에 들어갑니다.</p>
+<article class="bg-gray-sub1"><small>01　/　비 오는 탐정 사무소</small>
+<div class="heading2">윤슬</div><div>무뚝뚝한 사립 탐정. 상대가 거짓말을 하면 손목시계를 본다. 짧은 반말을 쓴다.</div></article>
+<article role="dialog" aria-label="새 대화 프로필"><small>02　/　새 대화 프로필</small>
+<input placeholder="이름을 입력해주세요"><textarea maxlength="1000" rows="3" aria-label="설명"></textarea></article>
+<article><small>03　/　궤도 정거장</small><p data-message-id>조종사　·　경보가 울려! 나랑 같이 탈출선으로 갈래?</p>
+<textarea placeholder="내용 입력하기"></textarea></article>
+<p>제타 계정에 연결되지 않는 예시 화면입니다. 배역은 이 브라우저에만 저장됩니다. 예시에는 가상 인물만 사용하세요.</p>
+<p><a style="color:#bdaaff" href="https://github.com/yohaneekim/zeta-casting">GitHub에서 설치 방법 보기</a></p>
+</main>
+<script src="extension/voice.js"></script><script src="extension/summary.js"></script><script src="extension/page.js"></script><script src="extension/panel.js"></script></html>

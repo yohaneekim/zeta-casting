@@ -1,0 +1,13 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>캐스팅 · Gemini 요약</title>
+<style>
+body{margin:24px;background:#191923;color:#eee;font:14px/1.6 system-ui}textarea,input,button{font:inherit;padding:10px;border-radius:10px;border:1px solid #555;background:#292935;color:inherit;width:100%;box-sizing:border-box;margin:6px 0}button{background:#c1b1ff;color:#201835;font-weight:bold;cursor:pointer}button:disabled{opacity:.55}output{display:block;color:#a7ecd4}a{color:#c1b1ff}
+</style>
+<h2>✦ 캐스팅 · 설정 요약</h2>
+<p>요약 버튼을 누르면 아래 설정과 요약 지시문을 Google Gemini에 보냅니다. 개인정보를 지워 주세요. API 요금이 발생할 수 있습니다.</p>
+<label>보낼 설정<textarea id="source" rows="7" maxlength="16000"></textarea></label>
+<label>본인의 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">Gemini API 키</a> · 저장하지 않습니다<input id="key" type="password" autocomplete="off"></label>
+<button id="run">Gemini에 보내고 요약</button>
+<output role="status"></output>
+<label>요약 미리보기<textarea id="result" rows="6" maxlength="650"></textarea></label>
+<button id="apply" disabled>캐스팅 설정에 반영</button>
+<script src="summary.js"></script><script src="gemini.js"></script></html>
