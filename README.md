@@ -1,6 +1,6 @@
 # 캐스팅 · 어제 만난 탐정으로 오늘은 우주에 간다면?
 
-**[설치 없이 데모 열기](https://yohaneekim.github.io/zeta-casting/)** · **[결과물 설명서 PDF](output/pdf/Casting-Guide.pdf)** · [설치용 ZIP 다운로드](https://github.com/yohaneekim/zeta-casting/archive/refs/heads/main.zip)
+**[설치 없이 데모 열기](https://yohaneekim.github.io/zeta-casting/)** · **[결과물 설명서 PDF](Casting-Guide.pdf)** · [설치용 ZIP 다운로드](https://github.com/yohaneekim/zeta-casting/archive/refs/heads/main.zip)
 
 제타에서 마음에 든 조연을 다음 이야기의 **내 역할**로 가져오는 비공식 Chrome 확장입니다. 다른 작품에서 인물 설정을 다시 쓰는 수고를 줄이고, 낯선 세계에서 이 인물이라면 어떻게 행동할지 첫 대사를 제안합니다.
 
