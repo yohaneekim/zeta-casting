@@ -1,10 +1,12 @@
 # 캐스팅 · 어제 만난 탐정으로 오늘은 우주에 간다면?
 
+**[설치 없이 데모 열기](https://yohaneekim.github.io/zeta-casting/)** · **[결과물 설명서 PDF](output/pdf/Casting-Guide.pdf)** · [설치용 ZIP 다운로드](https://github.com/yohaneekim/zeta-casting/archive/refs/heads/main.zip)
+
 제타에서 마음에 든 조연을 다음 이야기의 **내 역할**로 가져오는 비공식 Chrome 확장입니다. 다른 작품에서 인물 설정을 다시 쓰는 수고를 줄이고, 낯선 세계에서 이 인물이라면 어떻게 행동할지 첫 대사를 제안합니다.
 
 ## 1분 체험
 
-파일을 모두 내려받아 압축을 풀고 [index.html](index.html)을 Chrome으로 엽니다. 별도 설치나 API 키가 필요 없습니다. 예시 화면에서는 두 작품과 새 프로필 창이 한 페이지에 있습니다.
+[데모](https://yohaneekim.github.io/zeta-casting/)를 데스크톱 Chrome으로 열거나, ZIP 압축을 풀고 [index.html](index.html)을 엽니다. 별도 설치나 API 키가 필요 없습니다. 예시 화면에서는 두 작품과 새 프로필 창이 한 페이지에 있습니다.
 
 1. 오른쪽에서 **윤슬**을 고릅니다. 특유의 행동에 ‘손목시계를 흘깃 보며’를 적고 **내 배역에 저장**을 누릅니다.
 2. **새 프로필 열고 채우기**로 이름과 설명을 확인합니다.
